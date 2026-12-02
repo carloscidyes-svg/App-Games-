@@ -408,7 +408,15 @@ body.view-matrix #playlist,body.view-matrix #no-results,body.view-matrix #echart
 .cast-pill.mod{background:#d6ecfb;color:#06121c;border-color:#d6ecfb}
 /* v11 — limpieza, comentarios, moderador que juega */
 .slot .e-bar,.slot .time-accum{display:none}
-.slot:not(.selected) .slot-actions{display:none}
+.slot-right{flex-direction:row;align-items:center;gap:6px}
+.slot-time .time-label{display:none}
+.slot .time-input{width:44px}
+.slot-actions{gap:5px}
+.slot .btn-icon{width:34px;height:34px;font-size:15px}
+@media(pointer:coarse){.slot .btn-icon{width:36px;height:36px}.slot .time-input{width:44px;padding:7px 2px;font-size:14px}}
+.view-add{margin-left:auto}
+.slot .slot-name{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2}
+@media(pointer:coarse){.slot .btn-icon{width:33px;height:33px}.slot .time-input{width:40px}.slot-right{gap:5px}.slot-actions{gap:4px}}
 .slot-note{font-size:11px;color:var(--muted);font-style:italic;margin-top:4px;line-height:1.35;cursor:text;word-break:break-word}
 .slot-note-in{width:100%;margin-top:4px;padding:5px 7px;border-radius:6px;border:1px solid var(--accent-border);background:var(--s2);color:var(--text);font-family:var(--font);font-size:12px;font-style:italic}
 .btn-note{background:none;border:none;color:var(--muted2);font-size:12px;padding:0 0 0 5px;cursor:pointer;vertical-align:baseline}
@@ -468,6 +476,16 @@ body.view-matrix #playlist,body.view-matrix #no-results,body.view-matrix #echart
       <div class="seg">
         <button id="view-list" class="active" onclick="setView('list')">☰ Lista</button>
         <button id="view-matrix" onclick="setView('matrix')">▦ Matriz</button>
+      </div>
+      <div class="menu-wrap view-add">
+        <button class="btn-add-main" onclick="toggleMenu('menu-add-top',event)">＋ Agregar</button>
+        <div class="pop-menu right" id="menu-add-top">
+          <button onclick="closeMenus();openPicker('add',null)">🎭 Juego del banco</button>
+          <button onclick="closeMenus();addBreak(null)">⏸ Intermedio</button>
+          <button onclick="closeMenus();addCustom(null)">✎ Segmento libre</button>
+          <hr>
+          <button onclick="closeMenus();openNewGame()">✨ Crear juego nuevo</button>
+        </div>
       </div>
       <div class="menu-wrap">
         <button class="btn-more" onclick="toggleMenu('menu-more',event)" aria-label="Más opciones">⋯</button>
@@ -2209,7 +2227,7 @@ function renderPlaylist(){
       html+=`<div class="slot-wrap" data-wrap-idx="${i}">
         <div class="break-slot" data-idx="${i}">
           ${handle}
-          <span>⏸</span><span>Intermedio — <input class="time-input" type="number" min="0" max="99" placeholder="—" value="${item.mins||''}" onfocus="pushHistory()" onclick="event.stopPropagation()" oninput="event.stopPropagation();setMins(${i},this.value)" ontouchstart="event.stopPropagation()" style="width:38px"> min</span>
+          <span>⏸</span><span>Intermedio — <input class="time-input" type="number" min="0" max="99" placeholder="min" value="${item.mins||''}" onfocus="pushHistory()" onclick="event.stopPropagation()" oninput="event.stopPropagation();setMins(${i},this.value)" ontouchstart="event.stopPropagation()" style="width:38px"> min</span>
           <span id="accum-${i}" style="font-family:var(--mono);font-size:9px;color:var(--muted2);margin-left:4px">${acc>0?'↑'+acc+' min':''}</span>
           <button class="btn-remove" onclick="event.stopPropagation();removeItem(${i})">Quitar</button>
         </div>
@@ -2228,7 +2246,7 @@ function renderPlaylist(){
             <div class="time-accum" id="accum-${i}">${acc>0?'acumulado: '+acc+' min':''}</div>
           </div>
           <div class="slot-right">
-            <div class="slot-time"><input class="time-input" type="number" min="0" max="99" placeholder="—" value="${item.mins||''}" onfocus="pushHistory()" onclick="event.stopPropagation()" oninput="event.stopPropagation();setMins(${i},this.value)" ontouchstart="event.stopPropagation()"><span class="time-label">min</span></div>
+            <div class="slot-time"><input class="time-input" type="number" min="0" max="99" placeholder="min" value="${item.mins||''}" onfocus="pushHistory()" onclick="event.stopPropagation()" oninput="event.stopPropagation();setMins(${i},this.value)" ontouchstart="event.stopPropagation()"><span class="time-label">min</span></div>
             <div class="slot-actions">
               <button class="btn-icon" onclick="event.stopPropagation();openPicker('add',${i})" title="Agregar después">＋</button>
               <button class="btn-icon del" onclick="event.stopPropagation();removeItem(${i})" title="Quitar">✕</button>
@@ -2253,12 +2271,11 @@ function renderPlaylist(){
         </div>
         <div class="slot-right">
           <div class="slot-time">
-            <input class="time-input" type="number" min="0" max="99" placeholder="—" value="${item.mins||''}"
+            <input class="time-input" type="number" min="0" max="99" placeholder="min" value="${item.mins||''}"
               onfocus="pushHistory()" onclick="event.stopPropagation()" oninput="event.stopPropagation();setMins(${i},this.value)" ontouchstart="event.stopPropagation()">
             <span class="time-label">min</span>
           </div>
           <div class="slot-actions">
-            <button class="btn-icon sw" onclick="event.stopPropagation();openSwap(${i})" title="Cambiar">⇄</button>
             <button class="btn-icon" onclick="event.stopPropagation();openPicker('add',${i})" title="Agregar después">＋</button>
             <button class="btn-icon del" onclick="event.stopPropagation();removeItem(${i})" title="Quitar">✕</button>
           </div>
@@ -3036,7 +3053,7 @@ function renderMatrix(){
     +t.people.map(n=>`<th title="${esc(n)}">${esc(n)}</th>`).join('')+`<th>MIN</th></tr></thead><tbody>`;
   playlist.forEach((it,i)=>{
     if(!mxRowVisible(it))return;
-    const minIn=`<input class="time-input" type="number" min="0" max="99" placeholder="—" value="${it.mins||''}" onfocus="pushHistory()" oninput="setMins(${i},this.value)">`;
+    const minIn=`<input class="time-input" type="number" min="0" max="99" placeholder="min" value="${it.mins||''}" onfocus="pushHistory()" oninput="setMins(${i},this.value)">`;
     if(it.isBreak){
       h+=`<tr class="mx-brk"><td class="mx-name"><div class="mx-n">⏸ Intermedio</div></td><td colspan="${t.people.length+1}" style="text-align:center;color:var(--muted2);font-size:10px;font-family:var(--mono)">——</td><td>${minIn}</td></tr>`;
       return;
