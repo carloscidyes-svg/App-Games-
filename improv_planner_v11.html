@@ -1652,7 +1652,7 @@ const JUEGOS=[
     improv:["Recuerda lo establecido en la primera versión: los hechos no cambian, solo la reacción","Al reiniciar, reacciona distinto a la frase con una decisión clara y no con una variación pequeña","Disfruta la repetición: cada versión debe sentirse como un universo nuevo con las mismas reglas"],
   },
   {
-    nombre:"Spokes (rayos de rueda)",
+    nombre:"La rueda (spokes)",
     jugadores:"3+",
     tipos:["Formato","Narrativo"],
     energia:3,
@@ -1904,8 +1904,8 @@ let compact=false;
 try{compact=localStorage.getItem('improv_compact')==='1';}catch(e){}
 
 // Equivalencias de nombres (presets viejos) y búsqueda por nombre anterior
-const ALIAS={"4 Cuadrantes":"Cuadrante holandés","Roba frase":"Frases robadas","Edición limitada":"Letra prohibida","Edicion limitada":"Letra prohibida"};
-const ALIAS_BUSCAR={"Cuadrante holandés":"4 cuadrantes cuadrante holandes","Frases robadas":"roba frase frases robadas","Letra prohibida":"edicion limitada letra prohibida"};
+const ALIAS={"4 Cuadrantes":"Cuadrante holandés","Roba frase":"Frases robadas","Edición limitada":"Letra prohibida","Edicion limitada":"Letra prohibida","Spokes (rayos de rueda)":"La rueda (spokes)"};
+const ALIAS_BUSCAR={"Cuadrante holandés":"4 cuadrantes cuadrante holandes","Frases robadas":"roba frase frases robadas","Letra prohibida":"edicion limitada letra prohibida","La rueda (spokes)":"spokes rayos de rueda la rueda"};
 function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function searchText(g){return g.nombre+' '+(ALIAS_BUSCAR[g.nombre]||'')+' '+g.tipos.join(' ');}
